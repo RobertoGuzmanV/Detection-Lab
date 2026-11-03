@@ -1,65 +1,63 @@
-# Splunk Enterprise 
+# Splunk Enterprise Detection Lab
 
 ## Objective
 
-The Detection Lab project aimed to establish a controlled environment for simulating and detecting cyber attacks. The primary focus was to ingest and analyze logs within a Security Information and Event Management (SIEM) system, generating test telemetry to mimic real-world attack scenarios. This hands-on experience was designed to deepen understanding of network security, attack patterns, and defensive strategies.
+This project used Splunk Enterprise to ingest and analyze security logs in a controlled lab environment. The goal was to explore event data, identify patterns, and practice answering investigation questions with Splunk searches.
 
-### Skills Learned
-[Bullet Points - Remove this afterwards]
+## Skills Practiced
 
-- Advanced understanding of SIEM concepts and practical application.
-- Proficiency in analyzing and interpreting network logs.
-- Ability to generate and recognize attack signatures and patterns.
-- Enhanced knowledge of network protocols and security vulnerabilities.
-- Development of critical thinking and problem-solving skills in cybersecurity.
-- Ability to distinguish between false positive and true positive alerts.
+- Searching and filtering events in Splunk
+- Exploring sourcetypes, hosts, and event volumes
+- Reviewing Windows host and operating system data
+- Interpreting log fields and search results
+- Distinguishing potentially relevant events from unrelated data
 
-### Tools Used
-[Bullet Points - Remove this afterwards]
+## Tools and Data
 
-- Security Information and Event Management (SIEM) system for log ingestion and analysis.
-- Network analysis tools (such as Wireshark) for capturing and examining network traffic.
-- Telemetry (Any AI of your choice) generation tools to create realistic network traffic and attack scenarios.
+- Splunk Enterprise
+- The BOTS v3 dataset
+- Splunk Search & Reporting
 
-## Examples with Steps
-- You should already have an active splunk account with the application installed on your PC, if not download from .... and create a developer account
-- I used duck.ai to create an generate scenarious
-- Ran the following
+## Lab Setup
 
-Give me SCENARIO NAME:
-Suspicious PowerShell Activity
+1. Install Splunk Enterprise and make sure the service is running.
+2. Obtain the BOTS v3 dataset from its official source and follow its installation instructions.
+3. Restart Splunk if required, then confirm that the `botsv3` index is available.
 
-DIFFICULTY:
-Medium
+<img width="1733" height="514" alt="Splunk and BOTS v3 setup screenshot" src="https://github.com/user-attachments/assets/37b81e67-8cd2-4b3b-bf75-6bedc4a09eb3" />
 
-PRIMARY SOC TOPIC:
-Endpoint Investigation
+<br><br><br><br>
 
-MITRE TECHNIQUE:
-T1059.001 PowerShell
+*Figure 1: Splunk Enterprise and the BOTS v3 dataset setup.*
 
+<br><br><br><br>
 
+<img width="910" height="722" alt="Splunk services screenshot" src="https://github.com/user-attachments/assets/2c0e0e2d-9819-4ea9-b799-2ebcea32080d" />
 
-<img width="1890" height="308" alt="image" src="https://github.com/user-attachments/assets/3dadedd1-cdd0-4d2b-bcfc-366270660e73" />
+<br><br><br><br>
 
+*Figure 2: Restart Splunk services shown in the Windows Services console.*
 
--Save both jsonl and HTML file that the AI provides 
+<br><br><br><br>
 
+## Investigation Questions
 
-Upload it to ticket.jsonl to slpunk dataset 
+Using the `botsv3` index, I investigated:
 
-<img width="3248" height="1589" alt="image" src="https://github.com/user-attachments/assets/e76f1ba6-8931-48a1-b1e5-e2b80ac3ad6e" />
+1. Which sourcetypes appear most often?
+2. Which hosts generate the highest event volume?
+3. Which sourcetypes are associated with each host?
+4. Which Windows hosts appear in the WinHostMon data, and what operating systems are they running?
+5. Which operating system versions appear, and how many hosts use each one?
 
+## Search Examples
 
--Answered the following question (located in ticket.html)
+I used Splunk searches to answer the investigation questions. For the first question, I searched the `botsv3` index and compared event counts by sourcetype.
 
+<!-- Add the relevant search screenshot below. -->
 
--Performed the following queries  
+<img width="1733" height="514" alt="Sourcetype search results screenshot" src="ADD_IMAGE_URL_HERE" />
 
+<br><br><br><br>
 
-
-Every screenshot should have some text explaining what the screenshot is about.
-
-Example below.
-
-*Ref 1: Network Diagram*
+*Figure 3: Search results showing event counts by sourcetype in the `botsv3` index.*
