@@ -45,19 +45,27 @@ This project used Splunk Enterprise to ingest and analyze security logs in a con
 Using the `botsv3` index, I investigated:
 
 1. Which sourcetypes appear most often?
+
+   
+   index=botsv3 earliest=0 | stats count by sourcetype | sort 0 - count
+   
 2. Which hosts generate the highest event volume?
+
+
+   index=botsv3| top host
+   
 3. Which sourcetypes are associated with each host?
+
+
+   index=botsv3 earliest=0 | stats count by host sourcetype | sort 0 host - count
+   
 4. Which Windows hosts appear in the WinHostMon data, and what operating systems are they running?
+
+
+   index=botsv3 earliest=0 sourcetype="WinHostMon" | dedup host, OS | table host, OS
+   
 5. Which operating system versions appear, and how many hosts use each one?
 
-## Search Examples
 
-I used Splunk searches to answer the investigation questions. For the first question, I searched the `botsv3` index and compared event counts by sourcetype.
+   index=botsv3 earliest=0 sourcetype="WinHostMon" | dedup host, OS | stats count by OS | sort 0 - count
 
-<!-- Add the relevant search screenshot below. -->
-
-<img width="1733" height="514" alt="Sourcetype search results screenshot" src="ADD_IMAGE_URL_HERE" />
-
-<br><br><br><br>
-
-*Figure 3: Search results showing event counts by sourcetype in the `botsv3` index.*
