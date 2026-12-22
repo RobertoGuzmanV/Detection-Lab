@@ -1,5 +1,7 @@
 # Splunk Enterprise Detection Lab
 
+*****NOT COMPLETE*****
+
 ## Objective
 
 This project used Splunk Enterprise to ingest and analyze security logs in a controlled lab environment. The goal was to explore event data, identify patterns, and practice answering investigation questions with Splunk searches.
