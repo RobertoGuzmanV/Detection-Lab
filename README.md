@@ -47,19 +47,30 @@ This project showcases the installation of Splunk Enterprise and the ingestion a
 ## Use AI to create a Splunk investigation lab
 
 1. Use any AI of your choice and upload the following [script](https://github.com/RobertoGuzmanV/Detection-Lab/blob/main/SOC%20L1%20LAB%20%2B%20SPLUNK%20LOG%20GENERATOR).
-You should receive an HTML and JSONL file.
+You should receive an HTML and JSON file. Rename both files accordingly and save them in the directory above. 
 
 <img width="946" height="529" alt="image" src="https://github.com/user-attachments/assets/2e77d0ea-8c8f-4764-840d-8c0fb8f06603" />
 
-2.
+2. Double click the HTML link to view practice questions
+
+<img width="1207" height="859" alt="image" src="https://github.com/user-attachments/assets/b002ecdd-2c35-444d-9df1-f7855850f7aa" />
+
+3. Upload JSON file to settings - Add Data - Upload (Select JSON File) - Next - Set Index Name to Ticket1_AI - Review Submit 
+
+<img width="1067" height="711" alt="image" src="https://github.com/user-attachments/assets/627d1629-fb59-43f9-ab04-a813cc28d47e" />
+
+<img width="1069" height="544" alt="image" src="https://github.com/user-attachments/assets/f759a822-18bb-472a-ab16-1e1fefff48d7" />
+
+4. If you get the following Time format error set Source Type to Structured - json_no_timestamp 
+
+<img width="1916" height="865" alt="image" src="https://github.com/user-attachments/assets/7db77629-0cd0-47f0-a31a-35f098588d80" />
+
+5. To view events click Search & Reporting - Search for Index Name you selected - set time range to All time & switch mode to verbose
+
+<img width="1913" height="903" alt="image" src="https://github.com/user-attachments/assets/9e3d8c0e-24eb-4aea-8d20-f1f6ea41fb56" />
 
 
-
-
-
-
-
-
+## Review and answer questions
 
 *Figure 1: Splunk Enterprise and the BOTS v3 dataset setup.*
 
