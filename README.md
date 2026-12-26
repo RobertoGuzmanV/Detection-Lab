@@ -29,7 +29,7 @@ This project showcases the installation of Splunk Enterprise and the ingestion a
 
 ## Lab Setup
 
-1. Go to the [Splunk Enterprise download page](https://www.splunk.com/en_us/download/splunk-enterprise.html). If prompted, create a Splunk account and sign in.
+1. Go to the [Splunk Enterprise download page](https://www.splunk.com/en_us/download/splunk-enterprise.html). If prompted, create a Splunk account and sign in.   
 2. Download the Windows MSI installer
 3. Run the installer as administrator
 4. Create the Splunk admin account
@@ -46,12 +46,12 @@ This project showcases the installation of Splunk Enterprise and the ingestion a
 
 ## Use AI to create a Splunk investigation lab
 
-1. Use any AI of your choice and upload the following script.
-2. Download the Windows MSI installer
-3. Run the installer as administrator
-4. Create the Splunk admin account
-5. Finish installation and open Splunk We
+1. Use any AI of your choice and upload the following [script](https://github.com/RobertoGuzmanV/Detection-Lab/blob/main/SOC%20L1%20LAB%20%2B%20SPLUNK%20LOG%20GENERATOR).
+You should receive an HTML and JSONL file.
 
+<img width="946" height="529" alt="image" src="https://github.com/user-attachments/assets/2e77d0ea-8c8f-4764-840d-8c0fb8f06603" />
+
+2.
 
 
 
