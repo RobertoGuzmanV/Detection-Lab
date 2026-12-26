@@ -4,7 +4,7 @@
 
 ## Objective
 
-This project used Splunk Enterprise to ingest and analyze security logs in a controlled lab environment. The goal was to explore event data, identify patterns, and practice answering investigation questions with Splunk searches.
+This project showcases the installation of Splunk Enterprise and the ingestion and analysis of security logs in a controlled lab. It explores event data, uncovers patterns, and demonstrates how Splunk searches can help answer investigation questions.
 
 ## Skills Practiced
 
@@ -20,15 +20,46 @@ This project used Splunk Enterprise to ingest and analyze security logs in a con
 - The BOTS v3 dataset
 - Splunk Search & Reporting
 
+## Before you install 
+- Use a Windows account with admin rights
+- Prepare a password you can remember
+- Know the first web address (http://localhost:8000)
+- Pick a simple workspace folder (C:\SOC-Labs\Downloads)
+
+
 ## Lab Setup
 
-1. Install Splunk Enterprise and make sure the service is running.
-2. Obtain the BOTS v3 dataset from its official source and follow its installation instructions.
-3. Restart Splunk if required, then confirm that the `botsv3` index is available.
+1. Go to the [Splunk Enterprise download page](https://www.splunk.com/en_us/download/splunk-enterprise.html). If prompted, create a Splunk account and sign in.
+2. Download the Windows MSI installer
+3. Run the installer as administrator
+4. Create the Splunk admin account
+5. Finish installation and open Splunk Web
+6. Log in and confirm the interface works
 
-<img width="1733" height="514" alt="Splunk and BOTS v3 setup screenshot" src="https://github.com/user-attachments/assets/37b81e67-8cd2-4b3b-bf75-6bedc4a09eb3" />
+<img width="1840" height="855" alt="image" src="https://github.com/user-attachments/assets/80e7777e-53b9-4094-8abe-618b3b591601" />
 
-<br><br><br><br>
+<img width="1328" height="1184" alt="image" src="https://github.com/user-attachments/assets/1a77d9f7-3be2-44ae-be12-c57494d4fcf2" />
+
+<img width="1454" height="1082" alt="image" src="https://github.com/user-attachments/assets/43bc7a75-01d2-4ba4-9577-667e766d860b" />
+
+<img width="1482" height="1062" alt="image" src="https://github.com/user-attachments/assets/243609f3-ab28-4eb1-b16f-b3006f545be8" />
+
+## Use AI to create a Splunk investigation lab
+
+1. Use any AI of your choice and upload the following script.
+2. Download the Windows MSI installer
+3. Run the installer as administrator
+4. Create the Splunk admin account
+5. Finish installation and open Splunk We
+
+
+
+
+
+
+
+
+
 
 *Figure 1: Splunk Enterprise and the BOTS v3 dataset setup.*
 
