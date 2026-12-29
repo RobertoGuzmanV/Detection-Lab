@@ -113,3 +113,18 @@ No results were found when searching the DNS or firewall events.
 6. Choose a disposition and justify it using at least two pieces of evidence.
 
    **Answer:** This is a false positive because the activity appears to be routine IT activity, and there was no external network activity shown in the supplied records.
+
+## Use AI to Create a 2nd Splunk Investigation Lab
+
+1. Follow steps from above to create and upload JSONL file
+
+   <img width="1916" height="386" alt="image" src="https://github.com/user-attachments/assets/b1d5c54c-4fea-4b87-89eb-6553443529b8" />
+
+## Review and Answer the Questions
+
+### Mission Brief
+
+??Investigate an alert for PowerShell execution on a finance workstation. Establish who ran it, what it did, whether it contacted an external destination, and whether the available evidence supports escalation or a benign disposition. Use the provided events as your source of truth.
+???
+
+1. What source IP is associated with the repeated failures and subsequent successful logon?
