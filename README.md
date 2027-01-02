@@ -8,14 +8,14 @@ This project showcases the installation of Splunk Enterprise and the ingestion a
 
 - Searching and filtering events in Splunk
 - Exploring sourcetypes, hosts, and event volumes
-- Reviewing Windows host and operating system data
-- Interpreting log fields and search results
-- Distinguishing potentially relevant events from unrelated data
+- Reviewing Windows host, authentication, and file share logs
+- Interpreting log fields and correlating events across timeframes
+- Distinguishing true positives from benign activity and red herrings
 
 ## Tools and Data
 
 - Splunk Enterprise
-- AI-generated dataset
+- AI-generated JSON/JSONL datasets
 - Splunk Search & Reporting
 
 ## Before You Install
@@ -42,9 +42,11 @@ This project showcases the installation of Splunk Enterprise and the ingestion a
 
 <img width="1482" height="1062" alt="image" src="https://github.com/user-attachments/assets/243609f3-ab28-4eb1-b16f-b3006f545be8" />
 
-## Use AI to Create a Splunk Investigation Lab
+## Lab 1: PowerShell Execution Investigation
 
-1. Use an AI tool of your choice and upload the following [script](https://github.com/RobertoGuzmanV/Detection-Lab/blob/main/SOC%20L1%20LAB%20%2B%20SPLUNK%20LOG%20GENERATOR). You should receive an HTML file and a JSON file. Rename both files as needed and save them in the directory above.
+### Generate and Ingest the Dataset
+
+1. Use an AI tool of your choice and upload the following [prompt script](https://github.com/RobertoGuzmanV/Detection-Lab/blob/main/SOC%20L1%20LAB%20%2B%20SPLUNK%20LOG%20GENERATOR). You should receive an HTML lab file and a JSON log file. Rename both files as needed and save them in `C:\SOC-Labs\Downloads`.
 
 <img width="946" height="529" alt="image" src="https://github.com/user-attachments/assets/2e77d0ea-8c8f-4764-840d-8c0fb8f06603" />
 
@@ -52,7 +54,7 @@ This project showcases the installation of Splunk Enterprise and the ingestion a
 
 <img width="1207" height="859" alt="image" src="https://github.com/user-attachments/assets/b002ecdd-2c35-444d-9df1-f7855850f7aa" />
 
-3. Upload the JSON file by going to **Settings → Add Data → Upload**. Select the JSON file, click **Next**, set the index name to `Ticket1_AI`, review the settings, and submit.
+3. Upload the JSON file by going to **Settings → Add Data → Upload**. Select the file, click **Next**, set the index name to `Ticket1_AI`, review the settings, and submit.
 
 <img width="1067" height="711" alt="image" src="https://github.com/user-attachments/assets/627d1629-fb59-43f9-ab04-a813cc28d47e" />
 
@@ -62,69 +64,122 @@ This project showcases the installation of Splunk Enterprise and the ingestion a
 
 <img width="1916" height="865" alt="image" src="https://github.com/user-attachments/assets/7db77629-0cd0-47f0-a31a-35f098588d80" />
 
-5. To view the events, click **Search & Reporting**, search for the index name you selected, set the time range to **All time**, and switch the mode to **Verbose**.
+5. Open **Search & Reporting**, search for your index, set the time range to **All time**, and switch the search mode to **Verbose**.
 
 <img width="1916" height="764" alt="image" src="https://github.com/user-attachments/assets/7d351f3d-8ed9-4cbb-9b59-701991de0539" />
-
-## Review and Answer the Questions
 
 ### Mission Brief
 
 Investigate an alert for PowerShell execution on a finance workstation. Establish who ran it, what it did, whether it contacted an external destination, and whether the available evidence supports escalation or a benign disposition. Use the provided events as your source of truth.
 
-### Questions
+### Questions & Analysis
 
-1. Which host and account are at the center of the alert?
+1. **Which host and account are at the center of the alert?**
 
    **Answer:** `FIN-WS-023` / `CORP\jlee`
 
-   The SOC ticket provides details about the affected host and user.
+   The SOC ticket provides the affected host and user details.
 
-  <img width="1106" height="377" alt="image" src="https://github.com/user-attachments/assets/09564973-15d2-4566-b74b-4a3aa4b05817" />
+   <img width="1106" height="377" alt="image" src="https://github.com/user-attachments/assets/09564973-15d2-4566-b74b-4a3aa4b05817" />
 
-2. What process was flagged, and what parent process launched it?
+2. **What process was flagged, and what parent process launched it?**
 
-   **Answer:** The flagged process was `powershell.exe`, and the parent process was `explorer.exe`.
+   **Answer:** The flagged process was `powershell.exe`, launched by `explorer.exe`.
 
-   I reviewed the ticket details to narrow down the search and ran the following query: `index="ticket1_ai" powershell.exe time="2026-04-17T09:14:00Z"`
+   Query used: `index="ticket1_ai" powershell.exe time="2026-04-17T09:14:00Z"`
 
-<img width="1664" height="692" alt="image" src="https://github.com/user-attachments/assets/3e70530a-147e-4883-b881-124911185ebb" />
+   <img width="1664" height="692" alt="image" src="https://github.com/user-attachments/assets/3e70530a-147e-4883-b881-124911185ebb" />
 
-3. What task does the PowerShell command appear to perform?
+3. **What task does the PowerShell command appear to perform?**
 
    **Answer:** `Get-ComputerInfo | Out-File C:\ProgramData\IT\inventory.txt`
 
-<img width="1664" height="692" alt="image" src="https://github.com/user-attachments/assets/d4b12029-2327-4be3-96a9-21ef2d1ca56d" />
+   <img width="1664" height="692" alt="image" src="https://github.com/user-attachments/assets/d4b12029-2327-4be3-96a9-21ef2d1ca56d" />
 
-4. What evidence links the activity to routine IT inventory rather than an unknown user action? Give one corroborating detail.
+4. **What evidence links the activity to routine IT inventory rather than an unknown user action? Give one corroborating detail.**
 
-   **Answer:** The user is an IT support technician, and the endpoint records show a matching approved inventory task and local output file.
+   **Answer:** The user is an IT support technician, and the endpoint records show a matching approved inventory task and local output file. Writing `Get-ComputerInfo` output to `inventory.txt` is consistent with routine IT maintenance.
 
-   The command gathers computer information and writes it to `inventory.txt`, which is consistent with a task IT would perform.
+5. **Do the supplied DNS and firewall events show PowerShell contacting an external destination during this window? State the evidence-based answer.**
 
-5. Do the supplied DNS and firewall events show PowerShell contacting an external destination during this window? State the evidence-based answer.
+   **Answer:** The available telemetry is insufficient to confirm external contact. No DNS or firewall records show an external connection attributable to this PowerShell activity.
 
-   **Answer:** The available telemetry is insufficient to confirm external contact. The DNS and firewall records show no external connection attributable to this PowerShell activity.
+   <img width="1661" height="301" alt="image" src="https://github.com/user-attachments/assets/fde73818-a294-4650-b492-8f35ba425676" />
 
-<img width="1661" height="301" alt="image" src="https://github.com/user-attachments/assets/fde73818-a294-4650-b492-8f35ba425676" />
+6. **Choose a disposition and justify it using at least two pieces of evidence.**
 
-No results were found when searching the DNS or firewall events.
+   **Answer:** **False Positive.** The command matches routine IT inventory activity performed by an authorized IT account, and the supplied DNS and firewall telemetry show no external network connections.
 
-6. Choose a disposition and justify it using at least two pieces of evidence.
+## Lab 2: Brute Force & Unauthorized Share Access
 
-   **Answer:** This is a false positive because the activity appears to be routine IT activity, and there was no external network activity shown in the supplied records.
+### Generate and Ingest the Dataset
 
-## Use AI to Create a 2nd Splunk Investigation Lab
+Follow the same generation and upload steps from Lab 1, ingesting the JSONL dataset into index `ticket2_ai`.
 
-1. Follow steps from above to create and upload JSONL file
-
-   <img width="1916" height="386" alt="image" src="https://github.com/user-attachments/assets/b1d5c54c-4fea-4b87-89eb-6553443529b8" />
-
-## Review and Answer the Questions
+<img width="1916" height="386" alt="image" src="https://github.com/user-attachments/assets/b1d5c54c-4fea-4b87-89eb-6553443529b8" />
 
 ### Mission Brief
 
-??Investigate an alert for PowerShell execution on a finance workstation. Establish who ran it, what it did, whether it contacted an external destination, and whether the available evidence supports escalation or a benign disposition. Use the provided events as your source of truth.
-???
+Investigate repeated failed logon attempts (`EventID 4625`) targeting an internal file server. Determine the source IP and targeted account, confirm whether any authentication succeeded (`EventID 4624`), identify any post-authentication file share access, separate benign red herrings from the real threat, and assign the correct SOC disposition.
 
-1. What source IP is associated with the repeated failures and subsequent successful logon?
+### Questions & Analysis
+
+1. **What source IP is associated with the repeated failures and subsequent successful logon?**
+
+   **Answer:** `10.20.4.77`
+
+   Comparing failed logon counts by source IP showed that `10.20.4.77` generated the highest volume of failures.
+
+   <img width="1659" height="843" alt="image" src="https://github.com/user-attachments/assets/193d39ab-5d59-4a54-a3cf-5d830ba7ad31" />
+
+2. **Which domain user account was targeted by the password guessing burst?**
+
+   **Answer:** `CORP\mgarcia`
+
+   Grouping the failed logon burst from `10.20.4.77` showed only one targeted account.
+
+   <img width="1593" height="796" alt="image" src="https://github.com/user-attachments/assets/f10c8b88-66da-48c9-88f5-5e0c621352e5" />
+
+3. **Which internal server received the failed logon burst and subsequent share access?**
+
+   **Answer:** `SRV-FILE-02`
+
+   `SRV-FILE-02` was the host targeted by the authentication attempts and share access from `10.20.4.77`.
+
+   <img width="1652" height="775" alt="image" src="https://github.com/user-attachments/assets/05ebce08-b5d0-454e-92bf-0736770e1193" />
+
+4. **Correlate `EventID 4625` and `4624` for `10.20.4.77`. How many failed logons occurred before the successful logon?**
+
+   **Answer:** `18`
+
+   Query used: `index="ticket2_ai" EventID IN (4624, 4625) IpAddress="10.20.4.77" | stats count by EventID`
+
+   <img width="1678" height="374" alt="image" src="https://github.com/user-attachments/assets/2a7d33a3-f83c-4433-87a0-0580ddad973d" />
+
+5. **What is the exact UTC timestamp (`YYYY-MM-DDTHH:MM:SSZ`) of the successful `EventID 4624` logon from `10.20.4.77`?**
+
+   **Answer:** `2026-12-29T09:14:34Z`
+
+   Query used: `index="ticket2_ai" EventID=4624 IpAddress="10.20.4.77"`
+
+   <img width="1664" height="778" alt="image" src="https://github.com/user-attachments/assets/3c13ea7c-7a68-4068-8963-e94ac310df90" />
+
+6. **Which network share on `SRV-FILE-02` was accessed using LogonID `0x9A4F2C1` shortly after the successful logon?**
+
+   **Answer:** `\\*\Finance_Restricted`
+
+   Query used (`04:14:34` EST corresponds to `09:14:34Z` UTC): `index="ticket2_ai" earliest="12/29/2026:04:14:34" latest=now IpAddress="10.20.4.77" LogonID="0x9A4F2C1"`
+
+   <img width="1652" height="846" alt="image" src="https://github.com/user-attachments/assets/770fce1a-9b3a-433a-ac2c-dca940068578" />
+
+7. **Another user account generated 2 `EventID 4625` failures around `08:41Z` before logging in normally via Kerberos. Which user account is this benign red herring?**
+
+   **Answer:** `CORP\jlee`
+
+   Query used: `index="ticket2_ai" earliest="12/29/2026:03:40:00" latest=now Kerberos EventID=4625`
+
+   <img width="1653" height="840" alt="image" src="https://github.com/user-attachments/assets/9d2518ff-3423-49e4-8789-443edc112194" />
+
+8. **Based on the correlated evidence (failed burst, confirmed `4624` success, and sensitive file reads), what is the correct SOC disposition?**
+
+   **Answer:** **True Positive.** There were 18 failed logon attempts from `10.20.4.77` targeting `CORP\mgarcia` on `SRV-FILE-02`, followed by a confirmed successful logon (`2026-12-29T09:14:34Z`) and unauthorized access to `\\*\Finance_Restricted`.
